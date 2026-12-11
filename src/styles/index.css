@@ -661,55 +661,63 @@ html.dark:not([data-colores="contraste"]) #root .border-teal-200:not(footer *) {
 }
 
 /* Insignias de estado en modo oscuro */
-html.dark:not([data-colores="contraste"]) :is([data-estado="perdido"], [data-estado="rechazada"]) {
-  background-color: rgb(136 19 55 / 0.45);
-  color: #fecdd3;
-  border-color: rgb(251 113 133 / 0.55);
+html.dark:not([data-colores="contraste"]) #root :is([data-estado="perdido"], [data-estado="rechazada"]) {
+  background-color: #5c1028;
+  color: #ffe4e6;
+  border-color: #fb7185;
+  box-shadow: 0 2px 6px rgb(2 6 23 / 0.35);
 }
 
-html.dark:not([data-colores="contraste"]) [data-estado="encontrado"] {
-  background-color: rgb(30 58 138 / 0.48);
-  color: #bfdbfe;
-  border-color: rgb(96 165 250 / 0.55);
+html.dark:not([data-colores="contraste"]) #root [data-estado="encontrado"] {
+  background-color: #172c5e;
+  color: #dbeafe;
+  border-color: #60a5fa;
+  box-shadow: 0 2px 6px rgb(2 6 23 / 0.35);
 }
 
-html.dark:not([data-colores="contraste"]) :is([data-estado="en_proceso"], [data-estado="pendiente"]) {
-  background-color: rgb(120 53 15 / 0.48);
-  color: #fde68a;
-  border-color: rgb(251 191 36 / 0.55);
+html.dark:not([data-colores="contraste"]) #root :is([data-estado="en_proceso"], [data-estado="pendiente"]) {
+  background-color: #4f2408;
+  color: #fef3c7;
+  border-color: #fbbf24;
+  box-shadow: 0 2px 6px rgb(2 6 23 / 0.35);
 }
 
-html.dark:not([data-colores="contraste"]) :is([data-estado="recuperado"], [data-estado="aprobada"]) {
-  background-color: rgb(6 78 59 / 0.48);
-  color: #a7f3d0;
-  border-color: rgb(52 211 153 / 0.55);
+html.dark:not([data-colores="contraste"]) #root :is([data-estado="recuperado"], [data-estado="aprobada"]) {
+  background-color: #064032;
+  color: #d1fae5;
+  border-color: #34d399;
+  box-shadow: 0 2px 6px rgb(2 6 23 / 0.35);
 }
 
-html.dark[data-colores="diferenciado"] :is([data-estado="perdido"], [data-estado="rechazada"]) {
-  background: #431407;
+html.dark[data-colores="diferenciado"] #root :is([data-estado="perdido"], [data-estado="rechazada"]) {
+  background-color: #431407;
   color: #fed7aa;
   border-color: #fb923c;
+  box-shadow: 0 2px 6px rgb(2 6 23 / 0.35);
 }
 
-html.dark[data-colores="diferenciado"] [data-estado="encontrado"] {
-  background: #172554;
+html.dark[data-colores="diferenciado"] #root [data-estado="encontrado"] {
+  background-color: #172554;
   color: #bfdbfe;
   border-color: #60a5fa;
+  box-shadow: 0 2px 6px rgb(2 6 23 / 0.35);
 }
 
-html.dark[data-colores="diferenciado"] :is([data-estado="en_proceso"], [data-estado="pendiente"]) {
-  background: #2e1065;
+html.dark[data-colores="diferenciado"] #root :is([data-estado="en_proceso"], [data-estado="pendiente"]) {
+  background-color: #2e1065;
   color: #e9d5ff;
   border-color: #c084fc;
   border-style: dashed;
+  box-shadow: 0 2px 6px rgb(2 6 23 / 0.35);
 }
 
-html.dark[data-colores="diferenciado"] :is([data-estado="recuperado"], [data-estado="aprobada"]) {
-  background: #042f2e;
+html.dark[data-colores="diferenciado"] #root :is([data-estado="recuperado"], [data-estado="aprobada"]) {
+  background-color: #042f2e;
   color: #99f6e4;
   border-color: #2dd4bf;
   border-style: double;
   border-width: 3px;
+  box-shadow: 0 2px 6px rgb(2 6 23 / 0.35);
 }
 
 /* Controles de formulario nativos en modo oscuro */
