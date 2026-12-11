@@ -30,7 +30,9 @@ import {
   ChevronLeft,
   ChevronRight,
   AlertTriangle,
+  FileDown,
 } from 'lucide-react';
+import { ModalExportarReporte } from '@/components/admin/ModalExportarReporte';
 
 export const AdminPage: React.FC = () => {
   const { usuario } = useAuth();
@@ -66,6 +68,7 @@ export const AdminPage: React.FC = () => {
   const [diasSuspension, setDiasSuspension] = useState<number>(7);
   const [motivoSuspension, setMotivoSuspension] = useState('');
   const [procesandoSuspension, setProcesandoSuspension] = useState(false);
+  const [modalReporteAbierto, setModalReporteAbierto] = useState(false);
 
   const cargarAdminData = async () => {
     if (!usuario || usuario.rol !== 'admin') return;
@@ -308,15 +311,25 @@ export const AdminPage: React.FC = () => {
           </p>
         </div>
 
-        {/* Botón Restablecer Datos de Demostración (IHC 7.8) */}
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={handleRestablecerDemo}
-          className="border-slate-300 gap-1.5 shadow-sm text-xs font-semibold self-start sm:self-auto"
-        >
-          <RotateCcw className="w-3.5 h-3.5" /> Restablecer demo
-        </Button>
+        {/* Acciones principales del panel */}
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={() => setModalReporteAbierto(true)}
+            className="gap-1.5 shadow-sm text-xs font-semibold"
+          >
+            <FileDown className="w-3.5 h-3.5" aria-hidden="true" /> Generar reporte
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleRestablecerDemo}
+            className="border-slate-300 gap-1.5 shadow-sm text-xs font-semibold"
+          >
+            <RotateCcw className="w-3.5 h-3.5" /> Restablecer demo
+          </Button>
+        </div>
       </div>
 
       {/* Pestañas de Navegación del Panel (IHC - Organización clara) */}
@@ -1214,6 +1227,14 @@ export const AdminPage: React.FC = () => {
           </div>
         </Modal>
       )}
+
+      <ModalExportarReporte
+        abierto={modalReporteAbierto}
+        alCerrar={() => setModalReporteAbierto(false)}
+        objetos={objetos}
+        solicitudes={solicitudes}
+        nombreAdmin={usuario?.nombre || 'Administrador'}
+      />
     </div>
   );
 };
