@@ -1,0 +1,184 @@
+[NOMBRE DE LA UNIVERSIDAD O INSTITUCIÓN EDUCATIVA]
+Curso: Interacción Humano-Computador (IHC)  ·  [Carrera Profesional]
+MANUAL DE USUARIO
+
+
+TABLA DE CONTENIDO
+Sugerencia: Al abrir este manual en Microsoft Word, haga clic derecho sobre el índice y seleccione «Actualizar campos» → «Actualizar toda la tabla» para actualizar los números de página.
+
+1. Introducción y requisitos de acceso
+Bienvenido al Manual de Usuario de Encuéntralo, la plataforma web institucional creada para ayudar a estudiantes, docentes y personal del campus a reportar, buscar y recuperar objetos perdidos o encontrados de manera rápida, ordenada y segura.
+Este documento explica paso a paso cada función del sistema con capturas reales de la aplicación, tanto para usuarios generales (estudiantes y personal) como para administradores.
+1.1 ¿Qué puedes hacer sin iniciar sesión y qué requiere cuenta?
+
+1.2 Requisitos técnicos para el usuario
+Acceso web: Navegador moderno actualizado (Google Chrome, Microsoft Edge, Firefox o Safari) en computadora, tablet o teléfono móvil.
+Dirección de acceso: Ingrese a https://encuentralo-eta.vercel.app/ desde cualquier dispositivo con conexión a Internet.
+Cuenta de usuario: Puede registrarse con su correo electrónico o ingresar directamente con su cuenta de Google.
+2. Conociendo la interfaz y los estados de un objeto
+Al ingresar a Encuéntralo visualizará la página principal, diseñada para realizar las tareas principales (buscar un objeto o reportarlo) en un máximo de tres clics.
+Figura 1. Página principal de Encuéntralo: barra de navegación superior, buscador destacado, botones de reporte rápido y accesos por categoría.
+2.1 Elementos principales de la pantalla de inicio
+Barra superior de navegación: Incluye el logo Encuéntralo (regresa al inicio), enlaces a Inicio, Catálogo, Cómo funciona y botones Iniciar sesión / Crear cuenta. Cuando inicias sesión aparecen además Publicar objeto, Mensajes, Notificaciones, Ayuda y tu menú de perfil.
+Buscador principal: Campo central «Buscar objeto o lugar...» con el botón Buscar para saltar directamente al catálogo filtrado.
+Botones de acción inmediata: «Perdí algo» (abre el formulario preseleccionando objeto perdido) y «Encontré algo» (preselecciona objeto encontrado).
+Explorar por categoría: Ocho accesos rápidos con iconos: Electrónicos, Documentos, Ropa, Accesorios, Útiles, Llaves, Mochilas y Otros.
+Botones flotantes de apoyo: En la esquina inferior derecha se encuentran siempre disponibles los accesos a Accesibilidad y Centro de Ayuda («¿Dudas o eres nuevo?»).
+Figura 2. Sección «Publicados recientemente» en la página principal con tarjetas de objetos y botón «Ver todos los objetos».
+Figura 3. Guía visual «¿Cómo funciona Encuéntralo?» en tres pasos e introducción a los puntos seguros del campus.
+2.2 Significado de los estados de un objeto
+Cada publicación muestra una etiqueta de estado con color e icono propio para facilitar su identificación rápida (incluso para personas con daltonismo):
+
+2.3 Uso desde teléfono móvil (diseño responsive)
+Encuéntralo está optimizado para teléfonos móviles (360–390 px). En la parte superior muestra acceso rápido a «Publicar» y el botón de menú hamburguesa, debajo una fila deslizable de accesos rápidos (Catálogo, Mis publicaciones, Mis solicitudes) y en la zona inferior una barra fija con Accesibilidad y Ayuda.
+Figura 4. Visualización móvil de Encuéntralo (390×844 px) con navegación rápida, buscador, botones táctiles amplios y barra inferior.
+3. Crear una cuenta e iniciar sesión
+Para publicar reportes, enviar solicitudes de recuperación o usar el chat de entrega necesitas identificarte en la plataforma.
+3.1 Cómo crear una cuenta nueva (/registro)
+Paso 1 — Abrir el formulario de registro: En la barra superior haz clic en «Crear cuenta» (o en «Regístrate aquí» desde la pantalla de inicio de sesión).
+Paso 2 — Completar tus datos: Ingresa tu nombre completo (mínimo 3 letras) y tu correo electrónico institucional o personal válido.
+Paso 3 — Definir una contraseña segura: El formulario muestra requisitos en tiempo real: al menos 8 caracteres, una letra mayúscula y un número. Puedes pulsar el icono del ojo para ver u ocultar lo escrito.
+Paso 4 — Confirmar y registrar: Repite la contraseña exactamente igual y presiona «Crear cuenta» (o elige continuar con Google si prefieres acceso OAuth).
+Figura 5. Pantalla de Registro (/registro) con validación en tiempo real de contraseña y opción de acceso con Google.
+3.2 Cómo iniciar sesión (/iniciar-sesion)
+Paso 1 — Ir a Iniciar sesión: Pulsa «Iniciar sesión» en la barra superior (o «Ingresar» en móvil).
+Paso 2 — Ingresar credenciales o usar Google: Escribe tu correo y contraseña y haz clic en «Entrar al sistema», o pulsa el botón de acceso con Google.
+Paso 3 — Redirección automática: Si intentaste entrar antes a una página protegida (como Publicar objeto o Mis solicitudes), el sistema te llevará automáticamente a esa pantalla tras iniciar sesión.
+Figura 6. Pantalla de Inicio de Sesión (/iniciar-sesion) con validación de campos y botón para mostrar u ocultar contraseña.
+4. Buscar y explorar objetos en el catálogo
+Antes de publicar un objeto perdido, te recomendamos revisar el catálogo por si alguien ya lo encontró y lo reportó.
+Paso 1 — Entrar al Catálogo: Haz clic en «Catálogo» en la barra superior, escribe una palabra en el buscador de Inicio o selecciona una categoría (ej. Electrónicos o Documentos).
+Paso 2 — Buscar por palabras clave: En el campo «Buscar por nombre o descripción...», escribe palabras clave (ej. «mochila», «Casio», «Biblioteca»). La búsqueda se actualiza automáticamente mientras escribes.
+Paso 3 — Combinar filtros: Usa los menús desplegables para filtrar por Categoría, por Estado (Perdido, Encontrado, En proceso, Recuperado) y ordenar por «Más recientes primero» o «Más antiguos primero».
+Paso 4 — Revisar o limpiar filtros: Los filtros activos aparecen como etiquetas (chips) debajo de la barra; puedes quitar uno por uno con la «X» o pulsar «Limpiar todos los filtros». Además, la URL guarda tus filtros por si deseas compartir el enlace.
+Figura 7. Catálogo de objetos (/objetos) con buscador, filtros desplegables, contador de resultados y tarjetas con estado y categoría.
+4.1 Consultar el detalle de un objeto (/objetos/:id)
+Al hacer clic sobre cualquier tarjeta del catálogo se abre su ficha completa. Aquí podrás ver la fotografía ampliada (o el indicador si no tiene imagen), la ubicación, la fecha del suceso, la fecha de registro y la descripción completa.
+Figura 8. Vista de detalle de un objeto (/objetos/:id) mostrando protección de privacidad («Publicado por un usuario de la institución») y botón de acción.
+
+5. Publicar un objeto perdido o encontrado
+Si no encontraste tu objeto en el catálogo o si acabas de hallar una pertenencia en el campus, sigue estos pasos para crear un reporte claro y seguro:
+Paso 1 — Abrir el formulario: Con tu sesión iniciada, pulsa «Publicar objeto» en la barra superior (o «Perdí algo» / «Encontré algo» en la portada).
+Paso 2 — Leer el aviso de privacidad: Verifica la recomendación institucional: nunca escribas teléfonos, correos, DNI ni contraseñas en el título, descripción o fotos.
+Paso 3 — Elegir el tipo de reporte: Selecciona «Perdí un objeto» (rojo) o «Encontré un objeto» (azul).
+Paso 4 — Ingresar título, categoría, lugar y fecha: Escribe un título corto (mín. 3 caracteres), elige una de las 8 categorías, indica la ubicación del campus (con sugerencias automáticas como Pabellón, Comedor o Biblioteca) y selecciona la fecha (el sistema impide fechas futuras).
+Paso 5 — Describir con estrategia y adjuntar foto: Redacta una descripción de al menos 10 caracteres. Si encontraste un objeto, reserva algún detalle privado (ej. código interno o contenido de un bolsillo) para poder verificar luego al verdadero dueño. Si adjuntas una foto (JPG, PNG o WebP), el sistema la comprime automáticamente.
+Paso 6 — Guardar publicación: Pulsa «Guardar publicación» (a la derecha). Si pulsas «Cancelar» con cambios escritos, el sistema pedirá confirmación para evitar pérdidas accidentales.
+Figura 9. Formulario «Publicar nuevo objeto» (/objetos/nuevo) con aviso de seguridad institucional, selector de tipo y validaciones guiadas.
+6. Solicitar la recuperación y acreditar pertenencia
+Cuando encuentres en el catálogo un objeto que te pertenece (o cuando hayas hallado un objeto que alguien reportó como perdido), debes enviar una solicitud acreditando la información:
+Paso 1 — Abrir la ficha del objeto: Ingresa al detalle del objeto desde el Catálogo o Inicio. Nota: no puedes solicitar un objeto publicado por ti mismo ni enviar dos solicitudes pendientes sobre el mismo objeto.
+Paso 2 — Pulsar el botón de solicitud: Haz clic en «Solicitar recuperación de este objeto» (si estaba Encontrado) o en «Avisar que lo encontré» (si estaba Perdido). Se abrirá la ventana modal «Acreditar que el objeto es tuyo».
+Paso 3 — Describir la prueba de pertenencia: En «Detalles de pertenencia» escribe al menos 20 caracteres indicando señas particulares que no aparezcan en la descripción pública (rayones, stickers, contenido interno, marca del cargador, fondo de pantalla, etc.).
+Paso 4 — Adjuntar fotografía de comprobación (opcional): Si cuentas con una boleta de compra o una foto previa usando el objeto, puedes adjuntarla para agilizar la verificación. Esta evidencia solo la ve el responsable de la publicación y el administrador.
+Paso 5 — Enviar solicitud: Pulsa «Enviar solicitud». El estado del objeto cambiará automáticamente a «En proceso» mientras se revisa tu acreditación.
+Figura 10. Ventana modal «Acreditar que el objeto es tuyo» con campo de detalles de pertenencia (mín. 20 caracteres) y carga opcional de comprobante.
+7. Gestionar «Mis publicaciones» y «Mis solicitudes»
+7.1 Administrar tus reportes en Mis publicaciones (/mis-publicaciones)
+En la sección «Mis publicaciones» de la barra superior puedes ver todos los objetos que reportaste, editarlos, eliminarlos y revisar los avisos o solicitudes recibidas.
+Paso 1 — Revisar solicitudes recibidas: Debajo de cada objeto verás el listado de solicitudes recibidas, con filtros rápidos para ver «Todas», «Pendientes» o «Resueltas».
+Paso 2 — Cotejar pruebas: Pulsa «Cotejar pruebas» para abrir una vista comparativa lado a lado entre los datos de tu publicación y la evidencia textual o fotográfica enviada por el solicitante.
+Paso 3 — Aprobar o rechazar: Si la prueba coincide, pulsa «¡Es mi objeto!» / «Aprobar»: el objeto pasará a «Recuperado», las demás solicitudes pendientes se cerrarán automáticamente y se habilitará el chat de entrega. Si no coincide, pulsa «Rechazar» e ingresa un motivo breve obligatorio (mín. 5 caracteres).
+Paso 4 — Editar o eliminar un reporte: Usa los botones «Ver», «Editar» o «Eliminar» en la parte superior derecha de cada tarjeta (eliminar solicita confirmación previa).
+Figura 11. Pantalla «Mis publicaciones» (/mis-publicaciones) mostrando tarjetas propias, avisos recibidos y botones «Cotejar pruebas», aprobación y «Rechazar».
+7.2 Hacer seguimiento en Mis solicitudes (/mis-solicitudes)
+En «Mis solicitudes» consultas todas las peticiones que has enviado a otros usuarios. En la parte superior dispones de una «Guía de estados de una solicitud» (Pendiente, Aprobada, Rechazada y Recuperado).
+Solicitud Pendiente: Puedes pulsar «Cancelar solicitud» si te equivocaste o ya recuperaste tu objeto por otro medio.
+Solicitud Rechazada: Se mostrará en rojo el «Motivo de rechazo» escrito por el responsable para que conozcas la razón.
+Solicitud Aprobada: Se habilita el botón para abrir el Chat de Entrega privado y, si el responsable registró su teléfono en su perfil, se muestra su contacto y acceso directo a WhatsApp.
+Figura 12. Pantalla «Mis solicitudes» (/mis-solicitudes) con la guía visual de estados, pruebas enviadas, motivos de rechazo y botón de cancelación.
+8. Notificaciones, Chat de entrega y Puntos Seguros
+8.1 Campana de avisos y Mensajes de entrega
+Cuando tienes sesión iniciada, la barra superior incorpora dos iconos de comunicación a la derecha del botón «Publicar objeto»:
+Campana de Avisos (Notificaciones): Muestra un punto indicador cuando hay novedades sin leer (por ejemplo, cuando alguien envía una solicitud a tu publicación o aprueban/rechazan tu reclamo). Al abrirla, los avisos se marcan como leídos y ofrecen un enlace «Ver detalle».
+Burbuja de Mensajes (Chat de entrega): Lista tus entregas activas (solicitudes aprobadas). Pulsa «Abrir» en cualquier conversación para abrir el chat privado en tiempo real con la otra persona y coordinar día, hora y punto exacto de entrega.
+
+8.2 Puntos oficiales y seguros recomendados en el campus
+La página principal de Encuéntralo recomienda tres puntos oficiales, iluminados y concurridos para realizar la devolución física:
+
+Figura 13. Tarjetas informativas de puntos seguros recomendados en el campus para coordinar devoluciones.
+9. Mi Perfil, Centro de Ayuda y Accesibilidad
+9.1 Gestionar tus datos en Mi Perfil (/perfil)
+Haz clic en el avatar circular con tu inicial en la esquina superior derecha («Mi cuenta») y selecciona «Mi perfil» (desde allí también puedes cerrar sesión).
+Nombre completo: Es el nombre visible en tus solicitudes aprobadas y chat de entrega.
+Correo electrónico institucional: Se muestra en modo solo lectura porque está vinculado a tu cuenta de autenticación.
+Número de Teléfono o WhatsApp (Opcional): Permanece oculto al público y solo se revela a la otra persona cuando una solicitud es aprobada para facilitar la coordinación.
+Asignar contraseña: Si ingresaste originalmente con Google, puedes asignar una contraseña en la parte inferior del perfil para poder entrar también con correo y contraseña.
+Figura 14. Pantalla «Mi Perfil» (/perfil) mostrando rol de usuario, edición de nombre/teléfono y aviso de protección de privacidad.
+9.2 Centro de ayuda interactivo
+Disponible desde «Ayuda → Centro de ayuda» en la barra superior o mediante el botón flotante «?» en la esquina inferior derecha. Permite buscar temas («chat», «entrega», «privacidad»), recorrer las guías paso a paso para «Perdí algo» o «Encontré algo», consultar Preguntas frecuentes y revisar los Estados del objeto.
+Figura 15. Modal del Centro de Ayuda con buscador interno, pestañas temáticas y guías rápidas.
+9.3 Panel de Accesibilidad personalizado
+Encuéntralo incluye un panel de accesibilidad dedicado (accesible desde el botón flotante «Accesibilidad» o desde «Ayuda → Accesibilidad») cuyas preferencias se guardan automáticamente en tu navegador:
+Tamaño de letra: Permite escalar toda la interfaz al 100%, 115%, 130% o 150% con efecto inmediato.
+Colores y contraste: Selector desplegable con vista previa en vivo de las cuatro insignias de estado para comprobar su legibilidad.
+Guía por voz: Casilla «Habilitar lectura de los pasos» con control de velocidad de lectura para escuchar las instrucciones en voz alta.
+Figura 16. Panel de Accesibilidad con selector de tamaño de texto (100%–150%), colores/contraste y guía por voz.
+10. Guía rápida para Administradores (/admin)
+Los usuarios con rol de Administrador visualizan el enlace «Administración» en la barra principal. Al ingresar a /admin acceden al Panel de Control y Moderación organizado en cuatro pestañas:
+Pestaña Resumen & Métricas: Muestra cuatro tarjetas con el total en tiempo real de objetos Perdidos, Encontrados, En proceso y Recuperados, junto con el gráfico de «Distribución de objetos por categoría».
+Pestaña Publicaciones: Lista todas las publicaciones del sistema con buscador y filtro de visibilidad (Todas, Visibles, Ocultas). Permite ver detalles, cambiar estado, ocultar publicaciones con motivo o eliminarlas definitivamente.
+Pestaña Solicitudes: Supervisa todas las solicitudes de recuperación (Pendientes, Aprobadas, Rechazadas u Ocultas) con paginación y facultades para aprobar o rechazar en caso de disputa o inactividad.
+Pestaña Usuarios & Sanciones: Lista las cuentas registradas permitiendo filtrar entre activos y suspendidos, aplicar suspensiones temporales por días con motivo explícito o levantar sanciones.
+Figura 17. Panel de Control y Moderación (/admin) mostrando pestañas de gestión, métricas de estado y distribución por categoría.
+11. Preguntas frecuentes y solución de problemas
+La siguiente tabla resume las dudas más habituales durante el uso diario de Encuéntralo y su solución inmediata:
+
+ENCUÉNTRALO
+Guía Ilustrada Paso a Paso para el Registro, Búsqueda, Acreditación y Entrega Segura de Objetos Perdidos y Encontrados
+Ficha del documento | Detalle
+Aplicación web | Encuéntralo — Sistema de Objetos Perdidos y Encontrados
+URL oficial en producción | https://encuentralo-eta.vercel.app/
+Versión del manual | 1.0 — Edición Ilustrada Paso a Paso
+Dirigido a | Estudiantes, personal docente/administrativo y administradores del campus
+Integrantes del equipo | [Apellidos y Nombres de los Integrantes]
+Docente | [Grado y Nombre del Docente]
+Ciudad y año | [Ciudad] — Perú, 2026
+Acción en Encuéntralo | ¿Requiere cuenta? | Descripción
+Explorar Inicio y Catálogo | No (Público) | Buscar objetos por nombre, descripción, categoría, estado u orden.
+Ver detalle de un objeto | No (Público) | Consultar foto, fecha, lugar y descripción general (sin datos personales).
+Consultar Ayuda y Accesibilidad | No (Público) | Abrir guías de uso, preguntas frecuentes y ajustar tamaño de letra o contraste.
+Publicar un objeto | Sí (Sesión activa) | Reportar un objeto perdido o encontrado con foto comprimida.
+Solicitar recuperación / Avisar hallazgo | Sí (Sesión activa) | Enviar prueba privada de pertenencia al responsable de la publicación.
+Gestionar publicaciones y Chat de entrega | Sí (Sesión activa) | Aprobar o rechazar reclamos, ver notificaciones y coordinar entrega segura.
+Supervisar estadísticas y moderar | Sí (Rol Admin) | Acceder al Panel de Control y Moderación (/admin).
+
+
+
+Etiqueta visible | Color e icono | ¿Qué significa para el usuario?
+Perdido | Rojo rosado · Lupa con X | Alguien extravió este objeto y lo está buscando. Si lo hallaste, puedes avisarle.
+Encontrado | Azul · Caja verificada | Alguien encontró este objeto en el campus. Si es tuyo, puedes solicitar su recuperación.
+En proceso | Ámbar · Reloj | Ya existe al menos una solicitud de acreditación en evaluación por el publicador.
+Recuperado | Verde · Check circular | El dueño acreditó su pertenencia y el caso se cerró exitosamente. Ya no admite reclamos.
+
+
+
+
+
+Privacidad garantizada en el catálogo
+Por seguridad de la comunidad, ninguna publicación pública muestra el correo, teléfono ni nombre completo de quien la creó. Solo verás «Publicado por un usuario de la institución» hasta que una solicitud sea aprobada.
+
+
+
+
+Regla de oro para entregas seguras
+Nunca compartas contraseñas ni acuerdes entregas en lugares solitarios o fuera del campus. Verifica físicamente que el objeto corresponda a tu descripción antes de retirarte.
+Punto de entrega | Ubicación / Característica | Uso recomendado
+Caseta de Vigilancia Central | Confirmar horario y procedimiento con vigilancia | Documentos de identidad, carnés, billeteras y objetos de valor.
+Mostrador de Biblioteca Central | Mesas iluminadas con presencia de personal de apoyo | Útiles, mochilas, calculadoras científicas, cuadernos o laptops.
+Comedor | Pabellón Central · Zona abierta y muy concurrida | Entregas rápidas a plena vista durante los descansos entre clases.
+
+
+
+
+
+Situación o pregunta | Solución paso a paso
+No encuentro el botón para solicitar recuperación en un objeto | Verifica tres condiciones: (1) Haber iniciado sesión, (2) Que el objeto no esté ya en estado «Recuperado» y (3) Que no hayas publicado tú mismo ese reporte ni tengas ya una solicitud pendiente activa sobre él.
+El formulario no me deja publicar un objeto | Revisa los mensajes rojos debajo de cada campo: el título exige al menos 3 letras, la descripción mínimo 10 caracteres y la fecha no puede ser posterior al día de hoy.
+La acreditación no acepta mi texto de prueba | El campo «Detalles de pertenencia» requiere un mínimo de 20 caracteres para garantizar que brindes pistas verificables al dueño o custodio del objeto.
+Mi fotografía tarda o marca error de formato | Usa archivos JPG, PNG o WebP. El sistema redimensiona y comprime automáticamente la foto en tu dispositivo antes de subirla.
+¿Dónde coordino la entrega cuando aprueban mi solicitud? | Abre el icono de Mensajes (burbuja de chat) en la barra superior derecha o entra a «Mis solicitudes» y pulsa el botón del Chat de Entrega. Acuerda siempre un punto seguro del campus (Vigilancia Central, Biblioteca o Comedor).
+¿Qué hago si encontré un carné universitario o DNI? | Publícalo como «Encontré un objeto» sin mostrar el número de documento en la descripción ni en la foto (cubre los datos sensibles) o entrégalo directamente en la Caseta de Vigilancia Central.
+Soporte y enlace directo a la plataforma
+Plataforma web oficial: https://encuentralo-eta.vercel.app/
+Ante incidentes con publicaciones inapropiadas o dudas presenciales, acude a la Caseta de Vigilancia Central o contacta al administrador institucional de Encuéntralo.

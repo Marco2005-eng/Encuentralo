@@ -5,10 +5,11 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   label?: React.ReactNode;
   error?: string;
   ayuda?: string;
+  accionDerecha?: React.ReactNode;
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, ayuda, className, id, 'aria-describedby': describedBy, ...props }, ref) => {
+  ({ label, error, ayuda, accionDerecha, className, id, 'aria-describedby': describedBy, ...props }, ref) => {
     const generatedId = useId();
     const inputId = id || generatedId;
     const errorId = `${inputId}-error`;
@@ -33,10 +34,16 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               error
                 ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-200 text-rose-950'
                 : 'border-slate-300 focus:border-brand-500 focus:ring-brand-100',
+              accionDerecha ? 'pr-12' : undefined,
               className
             )}
             {...props}
           />
+          {accionDerecha && (
+            <div className="absolute inset-y-0 right-0 flex items-center">
+              {accionDerecha}
+            </div>
+          )}
         </div>
         {ayuda && (
           <p id={ayudaId} className="text-sm text-slate-500">

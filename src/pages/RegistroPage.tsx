@@ -106,24 +106,25 @@ export const RegistroPage: React.FC = () => {
           />
 
           <div className="space-y-1 text-left">
-            <div className="relative">
-              <Input
-                type={mostrarClave ? 'text' : 'password'}
-                label="Contraseña"
-                placeholder="••••••••"
-                required
-                error={errors.contrasena?.message}
-                {...register('contrasena')}
-              />
-              <button
-                type="button"
-                onClick={() => setMostrarClave(!mostrarClave)}
-                className="absolute right-3 top-9 text-slate-400 hover:text-slate-600 p-1"
-                aria-label={mostrarClave ? 'Ocultar contraseña' : 'Ver contraseña'}
-              >
-                {mostrarClave ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
+            <Input
+              type={mostrarClave ? 'text' : 'password'}
+              label="Contraseña"
+              placeholder="••••••••"
+              required
+              error={errors.contrasena?.message}
+              accionDerecha={
+                <button
+                  type="button"
+                  onClick={() => setMostrarClave(!mostrarClave)}
+                  className="inline-flex h-full min-h-[44px] min-w-[44px] items-center justify-center rounded-r-xl text-slate-400 hover:text-slate-600 transition-colors focus-visible:z-10"
+                  aria-label={mostrarClave ? 'Ocultar contraseña' : 'Ver contraseña'}
+                  aria-pressed={mostrarClave}
+                >
+                  {mostrarClave ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
+                </button>
+              }
+              {...register('contrasena')}
+            />
 
             {/* Indicador interactivo de requisitos de contraseña (IHC 7.2) */}
             <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 mt-2 space-y-1">

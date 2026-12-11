@@ -114,26 +114,25 @@ export const IniciarSesionPage: React.FC = () => {
             {...register('correo')}
           />
 
-          <div className="space-y-1 text-left">
-            <div className="relative">
-              <Input
-                type={mostrarClave ? 'text' : 'password'}
-                label="Contraseña"
-                placeholder="••••••••"
-                required
-                error={errors.contrasena?.message}
-                {...register('contrasena')}
-              />
+          <Input
+            type={mostrarClave ? 'text' : 'password'}
+            label="Contraseña"
+            placeholder="••••••••"
+            required
+            error={errors.contrasena?.message}
+            accionDerecha={
               <button
                 type="button"
                 onClick={() => setMostrarClave(!mostrarClave)}
-                className="absolute right-3 top-9 text-slate-400 hover:text-slate-600 p-1"
+                className="inline-flex h-full min-h-[44px] min-w-[44px] items-center justify-center rounded-r-xl text-slate-400 hover:text-slate-600 transition-colors focus-visible:z-10"
                 aria-label={mostrarClave ? 'Ocultar contraseña' : 'Ver contraseña'}
+                aria-pressed={mostrarClave}
               >
-                {mostrarClave ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                {mostrarClave ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
               </button>
-            </div>
-          </div>
+            }
+            {...register('contrasena')}
+          />
 
           <Button type="submit" variant="primary" className="w-full mt-2" cargando={isSubmitting}>
             <LogIn className="w-4 h-4 mr-2" />

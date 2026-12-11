@@ -1,0 +1,288 @@
+[NOMBRE DE LA UNIVERSIDAD O INSTITUCIÓN EDUCATIVA]
+[FACULTAD DE INGENIERÍA / NOMBRE DE LA FACULTAD]
+CARRERA PROFESIONAL: [NOMBRE DE LA CARRERA PROFESIONAL]
+INFORME FINAL DE PROYECTO
+
+CURSO:
+Interacción Humano-Computador (IHC)
+INTEGRANTES:
+[Apellidos y Nombres — Integrante 1]
+[Apellidos y Nombres — Integrante 2]
+[Apellidos y Nombres — Integrante 3]
+DOCENTE:
+[Grado y Nombre del Docente]
+[Ciudad] — Perú
+2026
+
+ÍNDICE
+Nota: Al abrir este documento en Microsoft Word, haga clic derecho sobre la tabla de contenido y seleccione «Actualizar campos» → «Actualizar toda la tabla» para sincronizar automáticamente la numeración de páginas.
+
+1. Resumen ejecutivo
+Encuéntralo es un sistema web progresivo (SPA) diseñado bajo principios rigurosos de Interacción Humano-Computador (IHC) para facilitar el registro, búsqueda, acreditación de pertenencia y devolución segura de objetos perdidos y encontrados dentro de una institución educativa. La plataforma se encuentra desplegada y operativa en producción en https://encuentralo-eta.vercel.app/.
+El proyecto surge frente a la fragmentación de los métodos informales habituales en los campus universitarios —grupos de mensajería instantánea, publicaciones dispersas en redes sociales o pizarras físicas—, donde los reportes se pierden rápidamente, no existe un filtro estructurado por ubicación o categoría y se exponen innecesariamente datos personales de los estudiantes.
+Está dirigido a toda la comunidad educativa (estudiantes, docentes y personal administrativo), con énfasis en el uso desde dispositivos móviles, así como al personal administrativo responsable de supervisar el servicio. La solución fue construida con React 18, TypeScript, Vite, Tailwind CSS, React Router v6, React Hook Form, Zod, Recharts y lucide-react en el frontend; conectada a Supabase (PostgreSQL, Supabase Auth, Storage y políticas Row Level Security) en el backend, y publicada en Vercel.
+Como resultado, se obtuvo una aplicación web completa que integra 14 rutas funcionales, gestión de ciclo de vida de 4 estados (perdido, encontrado, en proceso y recuperado), compresión automática de fotografías en el cliente, sistema de solicitudes con acreditación de pertenencia, notificaciones internas, chat privado de coordinación de entrega y un panel de administración con métricas visuales, cumpliendo estándares de accesibilidad WCAG AA.
+
+
+2. Introducción
+El extravío cotidiano de objetos personales —como carnés universitarios, dispositivos electrónicos, llaves, mochilas, útiles académicos o prendas de vestir— constituye una situación recurrente en cualquier institución educativa con alta circulación diaria de personas. A pesar de su frecuencia, la gestión de estos incidentes suele carecer de una herramienta digital centralizada, confiable y centrada en las necesidades reales del usuario.
+En el marco del curso de Interacción Humano-Computador (IHC), el desarrollo de Encuéntralo trasciende la mera implementación técnica de un sistema CRUD: cada decisión de arquitectura de información, flujo de interacción, jerarquía visual, validación de formularios y accesibilidad responde a criterios verificables de usabilidad y experiencia de usuario. El valor central del proyecto reside en demostrar que una interfaz clara, consistente, accesible e inclusiva incrementa significativamente la probabilidad de que un usuario reporte un hallazgo y de que el propietario legítimo recupere su pertenencia sin fricción.
+El presente informe documenta de forma integral el ciclo de desarrollo de Encuéntralo, abarcando desde el análisis del problema, la justificación y el alcance, hasta el diseño de interfaces, la arquitectura de software, el modelo de base de datos, las tecnologías empleadas, los detalles de implementación, las evidencias del sistema, conclusiones, recomendaciones y anexos técnicos y de usuario.
+3. Planteamiento del problema
+3.1 Descripción de la situación problemática
+En los campus educativos, cuando un estudiante o trabajador pierde o encuentra un objeto, suele recurrir a canales informales no diseñados para ese fin: publicaciones en grupos de WhatsApp o redes sociales, avisos en papel o entrega en casetas de vigilancia sin un registro consultable en línea. Debido al alto volumen de mensajes diarios, los reportes quedan sepultados en cuestión de horas, las descripciones carecen de estructura (sin categoría, fecha exacta ni ubicación normalizada) y resulta difícil determinar si un objeto ya fue devuelto.
+3.2 Identificación de las necesidades
+Centralización y búsqueda rápida: Contar con un catálogo único, filtrable por texto, categoría, ubicación y estado, accesible desde cualquier teléfono móvil en pocos segundos.
+Registro ágil y guiado: Permitir reportar un objeto perdido o encontrado en menos de un minuto, con fotografías optimizadas y validaciones claras que prevengan errores.
+Privacidad y verificación de pertenencia: Evitar la publicación abierta de teléfonos o correos personales, exigiendo que el reclamante acredite detalles privados del objeto antes de coordinar la entrega.
+Trazabilidad y control institucional: Disponer de notificaciones internas sobre cambios de estado, un canal seguro para coordinar la devolución y estadísticas de gestión para los administradores.
+3.3 Problema principal que se busca solucionar
+
+3.4 Consecuencias de no solucionar el problema
+Pérdida económica y académica: Los estudiantes pierden equipos electrónicos, documentos de identidad o materiales de estudio difíciles o costosos de reponer.
+Baja tasa de recuperación: Objetos que sí fueron encontrados por terceros nunca llegan a su dueño por falta de visibilidad y seguimiento.
+Riesgos de privacidad y suplantación: Publicar datos de contacto abiertamente expone a los usuarios a acoso o reclamos fraudulentos por parte de personas ajenas al objeto.
+Sobrecarga administrativa: El personal de seguridad y administración carece de métricas, historial de casos resueltos y mecanismos ordenados para gestionar reclamos.
+4. Justificación
+El desarrollo de Encuéntralo se justifica desde tres dimensiones complementarias: social-institucional, tecnológica y académica (IHC).
+Justificación institucional y para los usuarios: Proporciona un canal oficial, gratuito y disponible las 24 horas que reduce drásticamente el tiempo y el estrés asociados a la pérdida de pertenencias. Al separar la visualización pública del objeto de la coordinación privada de la entrega —activada únicamente tras aprobar una prueba de pertenencia—, fomenta la confianza y la solidaridad dentro de la comunidad educativa.
+Justificación tecnológica: Emplea una arquitectura web moderna basada en React, TypeScript y Supabase con seguridad a nivel de fila (Row Level Security), lo que permite operar con costo mínimo de infraestructura, alta disponibilidad en Vercel y una capa de servicios desacoplada preparada para evolucionar sin reescribir la interfaz.
+Justificación académica en IHC: Sirve como caso práctico integral para aplicar y demostrar los heurísticos de usabilidad de Nielsen, las pautas de accesibilidad WCAG 2.1 nivel AA, el diseño responsivo mobile-first, la prevención activa de errores y la visibilidad constante del estado del sistema.
+5. Objetivos
+5.1 Objetivo general
+Diseñar, desarrollar y desplegar un sistema web centrado en el usuario (Encuéntralo) que permita a estudiantes, personal y administradores de una institución educativa registrar, buscar, verificar y recuperar objetos perdidos o encontrados de manera intuitiva, accesible y segura.
+5.2 Objetivos específicos
+Analizar los requerimientos del sistema: Identificar las necesidades funcionales, reglas de negocio, roles de usuario (usuario y administrador) y criterios de usabilidad, privacidad y accesibilidad para la gestión de objetos perdidos en un campus educativo.
+Diseñar la estructura y la interfaz de la aplicación: Definir el mapa de navegación, la arquitectura de componentes reutilizables, la paleta semántica de estados, el modelo relacional de base de datos y las vistas responsivas orientadas a dispositivos móviles y de escritorio.
+Desarrollar las funcionalidades principales: Implementar los módulos de autenticación, catálogo con búsqueda y filtros sincronizados en URL, publicación con compresión de fotografías, solicitudes con acreditación de pertenencia, notificaciones internas, chat de entrega y panel administrativo con estadísticas.
+Implementar y realizar pruebas de funcionamiento: Integrar el frontend con Supabase (PostgreSQL, Auth, Storage y RLS), desplegar la aplicación en producción sobre Vercel y verificar los flujos completos, validaciones de formularios, control de roles y criterios de IHC.
+6. Alcance del proyecto
+6.1 Funcionalidades incluidas en la versión actual
+La versión desplegada en producción cubre el ciclo de vida completo de un objeto reportado, desde su publicación inicial hasta la confirmación de su entrega:
+
+6.2 Funcionalidades fuera de alcance en esta versión
+Con el fin de mantener un alcance realista y enfocado en los objetivos del curso, las siguientes características no forman parte de esta versión y se proponen para iteraciones futuras:
+Aplicaciones móviles nativas (Android / iOS): El acceso móvil se atiende mediante diseño web responsive mobile-first.
+Notificaciones push, SMS o correo masivo automático: Actualmente las alertas se gestionan mediante el sistema de notificaciones internas en la plataforma.
+Reconocimiento visual automático con Inteligencia Artificial: La coincidencia entre objetos perdidos y encontrados se realiza mediante búsqueda textual y filtros estructurados.
+Integración con sistemas institucionales heredados (LDAP / carné RFID): El acceso se gestiona a través de Supabase Auth (correo y Google OAuth).
+7. Diseño de la aplicación
+7.1 Mapa de navegación
+La navegación fue estructurada en 14 rutas gestionadas con React Router v6 y protegidas mediante componentes guard (RequireAuth, RequireAdmin y PublicOnlyRoute). Si un usuario anónimo intenta acceder a una ruta protegida, el sistema lo redirige a /iniciar-sesion y retorna automáticamente a su destino original tras autenticarse.
+
+7.2 Estructura de la aplicación
+El código fuente sigue una organización modular por responsabilidades que separa claramente la interfaz de usuario, el estado global, las utilidades puras y la capa de acceso a datos:
+Estructura real de directorios del proyecto (src/ y supabase/)
+
+7.3 Wireframes y prototipos
+Antes de la construcción de las pantallas definitivas se definieron flujos de baja y mediana fidelidad enfocados en minimizar la carga cognitiva: (1) una pantalla de inicio centrada en una barra de búsqueda prominente y dos llamadas a la acción diferenciadas («Perdí algo» y «Encontré algo»); (2) un catálogo en cuadrícula adaptable con panel de filtros claros; y (3) un flujo de detalle con modal de acreditación de pertenencia para impedir la exposición de datos personales.
+Durante la evaluación iterativa de UI/UX (documentada en CONTEXTO_ENCUENTRALO.md), se identificaron oportunidades de mejora para el prototipo móvil —como tarjetas compactas horizontales, barra de navegación inferior para usuarios autenticados y autocompletado de ubicaciones del campus—, priorizando siempre la lectura rápida en pantallas de 360 px a 390 px.
+7.4 Diseño de interfaces (UI)
+El sistema visual emplea una identidad institucional basada en tonos índigo profundos (#312E81 y #4338A2) sobre superficies neutras claras (#F8FAFC y #FFFFFF), reservando los colores semánticos exclusivamente para comunicar el estado de los objetos y solicitudes. Para garantizar la accesibilidad para personas con daltonismo, ningún estado depende únicamente del color: todas las insignias combinan fondo contrastado, texto explícito e icono de lucide-react.
+
+7.5 Experiencia de usuario (UX) y principios de IHC
+Cada decisión de diseño en Encuéntralo se fundamenta en siete principios concretos de Interacción Humano-Computador que actuaron como criterios de aceptación del proyecto:
+
+7.6 Modelo de base de datos
+La persistencia en producción se apoya en PostgreSQL gestionado por Supabase. El esquema define tipos enumerados personalizados (rol_usuario, tipo_reporte, estado_objeto, estado_solicitud, categoria_objeto), cinco tablas principales con integridad referencial (ON DELETE CASCADE), un trigger automático (handle_new_user) que crea el perfil al registrarse por correo o Google, y políticas estrictas de Row Level Security (RLS) activadas en todas las tablas.
+
+7.7 Arquitectura de la aplicación
+El sistema adopta una arquitectura de aplicación de página única (SPA) desacoplada mediante el patrón de Capa de Servicios Intercambiable (Repository / Adapter). Ningún componente de interfaz accede directamente a Supabase ni a localStorage: todas las vistas consumen los contratos asíncronos definidos en src/services/types.ts (interfaz DataSource). El archivo src/services/index.ts selecciona dinámicamente la implementación activa a partir de la variable de entorno VITE_DATA_SOURCE:
+Modo producción (VITE_DATA_SOURCE=supabase): Conecta con Supabase REST/Auth/Storage mediante src/services/supabase/, gestionando renovación automática y deduplicada de tokens JWT.
+Modo demostración / respaldo (VITE_DATA_SOURCE=local): Utiliza src/services/local/ con datos precargados (seed.ts) y manejo seguro de errores en localStorage, permitiendo pruebas offline sin alterar la UI.
+Despliegue SPA en Vercel: El archivo vercel.json redirige todas las rutas (/(.*)) hacia /index.html para soportar enlaces directos y recargas del navegador en cualquier ruta.
+8. Tecnologías y herramientas utilizadas
+A continuación se detallan exclusivamente las tecnologías, bibliotecas y herramientas verificadas en el proyecto Encuéntralo:
+
+9. Desarrollo e implementación
+9.1 Desarrollo de la interfaz
+La interfaz se construyó de abajo hacia arriba partiendo de un sistema de componentes atómicos y accesibles en src/components/ui/ (Button, Input, Select, Textarea, Modal, Badge, EmptyState, Skeleton, HelpTooltip y ModalSuspensionAviso). Sobre esta base se ensambló el Layout general (Header responsive, enlace skip-link para lectores de pantalla, contenedor principal main y Footer) junto con los componentes de dominio (ObjetoCard, ObjetoForm, CategoriaAcceso y ChatEntrega) y el Centro de Ayuda flotante.
+9.2 Implementación de funcionalidades y reglas de negocio
+El núcleo funcional garantiza la integridad del flujo de recuperación mediante reglas estrictas aplicadas tanto en la interfaz como en los servicios:
+Creación del reporte: Un objeto nuevo inicia automáticamente en estado «perdido» o «encontrado» según el tipo seleccionado.
+Acreditación de pertenencia: Un usuario autenticado puede solicitar un objeto que no haya publicado él mismo ni tenga ya una solicitud pendiente suya. Al registrarse una solicitud pendiente, el objeto pasa al estado «en_proceso».
+Resolución de solicitudes: El autor de la publicación o un administrador puede aprobar una solicitud —lo que cambia el objeto a «recuperado», rechaza automáticamente las demás solicitudes pendientes y genera notificaciones internas— o rechazarla ingresando un motivo obligatorio (mínimo 5 caracteres).
+Privacidad por diseño: Las vistas públicas jamás muestran correo electrónico, teléfono ni nombre completo del publicador; la coordinación de la entrega se habilita únicamente tras aprobar la solicitud mediante el chat interno.
+9.3 Conexión con la base de datos y manejo de imágenes
+La comunicación con Supabase se centraliza en src/services/supabase/client.ts, utilizando únicamente la clave pública anon key (VITE_SUPABASE_ANON_KEY) y delegando el control de acceso a las políticas RLS de PostgreSQL. El cliente implementa un mecanismo deduplicado de refresco de tokens (refrescarTokenSupabase) que renueva automáticamente el access_token cuando restan menos de dos minutos para su expiración.
+Para las fotografías de objetos y pruebas de pertenencia, el módulo src/lib/imagenes.ts valida el formato (JPG, PNG o WebP) y redimensiona y comprime cada imagen directamente en el navegador mediante Canvas HTML5 (máximo 800 px de lado mayor, calidad JPEG 0.7) antes de subirla a Supabase Storage, reduciendo el consumo de ancho de banda en redes móviles.
+9.4 Validación de formularios
+Todos los formularios utilizan React Hook Form conectado a esquemas Zod centralizados en src/lib/validaciones.ts, ofreciendo retroalimentación clara y específica en español:
+loginSchema y registroSchema: Verifican formato de correo, nombre (3–60 caracteres), contraseña segura (mínimo 8 caracteres, una mayúscula y un número con indicador visual en tiempo real) y confirmación coincidente.
+objetoSchema: Valida tipo, nombre (3–80 caracteres), categoría dentro del catálogo cerrado de 8 opciones, descripción (10–500 caracteres), ubicación y fecha no futura (v <= hoyISO()).
+solicitudSchema y rechazoSchema: Exigen descripciones verificables de pertenencia (20–600 caracteres) y motivos breves pero informativos ante rechazos (5–200 caracteres).
+9.5 Implementación de módulos e integración
+El estado global se articula en src/App.tsx mediante contextos especializados (AuthProvider, ChatProvider, ToastProvider y AyudaContext) que envuelven al RouterProvider. Esta composición asegura que cualquier acción de usuario —como publicar un objeto, aprobar una solicitud, enviar un mensaje de entrega o suspender una cuenta desde el panel admin— emita retroalimentación inmediata mediante toasts accesibles y mantenga sincronizadas las notificaciones y el estado de sesión.
+10. Evidencias del proyecto
+En esta sección se presentan los espacios reservados para incorporar las capturas de pantalla reales del sistema Encuéntralo (https://encuentralo-eta.vercel.app/) una vez concluidos los ajustes visuales finales previstos en el plan de mejoras UI/UX. Cada recuadro indica exactamente la vista que debe insertarse.
+Figura 1. Página principal de Encuéntralo (/). Elaboración propia.
+Figura 2. Menú de navegación superior, notificaciones y acceso de usuario. Elaboración propia.
+Figura 3. Catálogo de objetos y panel de filtros combinados (/objetos). Elaboración propia.
+Figura 4. Formularios del sistema (Registro, Inicio de sesión y Publicar objeto). Elaboración propia.
+Figura 5. Módulos funcionales: Detalle, acreditación de pertenencia y chat de entrega. Elaboración propia.
+Figura 6. Panel de administración (/admin) y base de datos en Supabase. Elaboración propia.
+Figura 7. Visualización responsive desde dispositivo móvil (360–390 px). Elaboración propia.
+11. Conclusiones
+Cumplimiento del objetivo general: Se diseñó, desarrolló y desplegó con éxito Encuéntralo en producción (Vercel + Supabase), logrando una solución operativa que centraliza el registro, búsqueda y recuperación de objetos perdidos y encontrados en un entorno educativo.
+Impacto de los principios de IHC: La aplicación sistemática de criterios de usabilidad, consistencia visual, prevención de errores con Zod y accesibilidad WCAG AA —incluyendo navegación por teclado, foco visible e insignias con texto e icono— elevó notablemente la claridad de los flujos y redujo las barreras de uso.
+Seguridad y privacidad integradas desde el diseño: La separación entre la exposición pública del objeto y la verificación privada de pertenencia, respaldada por políticas Row Level Security en PostgreSQL y un chat interno de entrega, protege los datos personales de la comunidad educativa.
+Sostenibilidad arquitectónica: La capa de servicios intercambiable (DataSource) permitió migrar fluidamente desde un prototipo local con localStorage hacia Supabase en producción sin reescribir los componentes de interfaz, consolidando competencias clave en ingeniería web y diseño centrado en el usuario.
+12. Recomendaciones
+Completar el plan de refinamiento UI/UX móvil: Implementar las mejoras identificadas en la auditoría interna (CONTEXTO_ENCUENTRALO.md): tarjetas horizontales compactas en móvil para mostrar 3 a 4 objetos por pantalla, barra de navegación inferior fija para usuarios con sesión y separación entre objetos activos y casos resueltos en el inicio.
+Normalizar ubicaciones del campus: Incorporar autocompletado con un catálogo de ubicaciones institucionales (pabellones, aulas, biblioteca, laboratorios y comedor) junto con el campo «¿Dónde está el objeto ahora?» para reportes de tipo «Encontrado».
+Ejecutar pruebas de usabilidad con usuarios reales: Realizar sesiones de evaluación heurística y pruebas moderadas con estudiantes y personal administrativo (midiendo tiempo de tarea, tasa de éxito y escala SUS) para validar empíricamente los tiempos de publicación menores a un minuto.
+Incorporar alertas multicanal en versiones futuras: Evaluar el envío opcional de correos electrónicos o notificaciones web push ante nuevas solicitudes o mensajes en el chat de entrega, así como la depuración automática de registros de prueba.
+13. Referencias bibliográficas
+Meta Platforms, Inc. (2024). React: The library for web and native user interfaces (v18). https://react.dev/
+Microsoft Corporation. (2025). TypeScript Documentation. https://www.typescriptlang.org/docs/
+Nielsen, J. (1994). 10 Usability Heuristics for User Interface Design. Nielsen Norman Group. https://www.nngroup.com/articles/ten-usability-heuristics/
+Norman, D. A. (2013). The Design of Everyday Things (Revised and expanded ed.). Basic Books.
+Shneiderman, B., Plaisant, C., Cohen, M., Jacobs, S., Elmqvist, N., & Diakopoulos, N. (2016). Designing the User Interface: Strategies for Effective Human-Computer Interaction (6th ed.). Pearson.
+Supabase Inc. (2025). Supabase Documentation: PostgreSQL, Auth, Storage & Row Level Security. https://supabase.com/docs
+Tailwind Labs Inc. (2024). Tailwind CSS Documentation (v3). https://v3.tailwindcss.com/docs
+Vercel Inc. (2025). Vercel Documentation: Deploying Vite Single-Page Applications. https://vercel.com/docs
+World Wide Web Consortium [W3C]. (2018). Web Content Accessibility Guidelines (WCAG) 2.1. https://www.w3.org/TR/WCAG21/
+McDonnell, C. (2025). Zod: TypeScript-first schema validation with static type inference. https://zod.dev/
+
+14. Anexos
+Anexo A. Enlace del sitio web publicado y cuentas de demostración
+URL en producción: https://encuentralo-eta.vercel.app/
+Modo de persistencia activo: Supabase (PostgreSQL + Auth + Storage + RLS) con respaldo local en localStorage.
+
+
+Anexo B. Extractos relevantes de código fuente
+Fragmento 1 — Modelos de dominio (src/types/models.ts)
+
+Fragmento 2 — Validación de objeto con Zod (src/lib/validaciones.ts)
+
+Anexo C. Manual de usuario resumido
+Buscar un objeto: Ingrese a la página principal (/) o al Catálogo (/objetos), escriba una palabra clave en el buscador y combine filtros de categoría, estado o ubicación.
+Registrarse o iniciar sesión: Haga clic en «Iniciar sesión» o «Registrarse». Puede crear una cuenta con correo y contraseña segura o ingresar con su cuenta de Google.
+Publicar un objeto perdido o encontrado: Pulse «Perdí algo» o «Encontré algo» (/objetos/nuevo), complete los datos, adjunte una foto clara (sin incluir datos personales en la descripción) y confirme la publicación.
+Solicitar la recuperación: En el detalle del objeto (/objetos/:id), presione «Solicitar recuperación» y describa detalles verificables que solo el propietario conocería (marcas, contenido o comprobante fotográfico).
+Coordinar la entrega: Cuando el publicador o administrador apruebe la solicitud, recibirá una notificación interna y se habilitará el chat privado de entrega (ChatEntrega) para acordar un punto seguro en el campus.
+Anexo D. Manual técnico resumido
+Requisitos previos: Node.js 20+ y npm 10+ instalados; proyecto activo en Supabase (si se usa modo producción).
+Instalación y ejecución local: Ejecutar «npm install» para instalar dependencias, configurar .env (copiando .env.example con VITE_DATA_SOURCE, VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY) y lanzar «npm run dev» (puerto por defecto 5173).
+Compilación y verificación: Ejecutar «npm run build» (verifica tipos con tsc -b y construye el bundle optimizado con Vite) y «npm run lint» (oxlint).
+Inicialización de base de datos: Ejecutar en el SQL Editor de Supabase los scripts de la carpeta supabase/ en orden: supabase_schema.sql, supabase_chat.sql, supabase_storage_secure.sql, supabase_add_prueba_imagen.sql y políticas RLS complementarias.
+ENCUÉNTRALO
+Sistema Web de Gestión de Objetos Perdidos y Encontrados con Enfoque en Interacción Humano-Computador
+Dimensión del proyecto | Síntesis ejecutiva
+Naturaleza del sistema | Aplicación web SPA responsive de gestión de objetos perdidos y encontrados para campus educativos.
+Problema resuelto | Dispersión de reportes, baja tasa de recuperación, ausencia de verificación de dueño y exposición de datos personales.
+Público objetivo | Estudiantes, personal docente/administrativo (rol usuario) y supervisores institucionales (rol administrador).
+Stack tecnológico | React 18, TypeScript, Vite, Tailwind CSS, Zod, Recharts, Supabase (PostgreSQL/Auth/Storage/RLS) y Vercel.
+Resultados clave | Sistema desplegado en producción, flujo completo de punta a punta, arquitectura desacoplada y cumplimiento IHC/WCAG AA.
+Formulación del problema principal
+¿Cómo diseñar e implementar un sistema web centrado en el usuario que centralice el registro, búsqueda, verificación de pertenencia y entrega segura de objetos perdidos y encontrados en una institución educativa, garantizando usabilidad, accesibilidad y protección de la privacidad?
+Módulo / Sección | Funcionalidades implementadas
+Página de inicio (/) | Buscador principal destacado, accesos directos «Perdí algo» y «Encontré algo», accesos rápidos por categoría, sección de publicaciones recientes y guía visual de 3 pasos.
+Información institucional | Páginas dedicadas de Política de Privacidad (/privacidad) y Términos de Uso (/terminos), además de un Centro de Ayuda interactivo flotante.
+Catálogo de objetos (/objetos) | Búsqueda por texto con debounce, filtros combinados por categoría, ubicación, estado y tipo, ordenamiento, sincronización con parámetros URL, chips de filtros activos y estado vacío guiado.
+Registro e inicio de sesión | Autenticación con correo y contraseña y soporte para inicio de sesión con Google (OAuth), validación en tiempo real con Zod, indicador de requisitos de contraseña y redirección inteligente.
+Publicación y edición de objetos | Formulario accesible con selección de tipo, categoría, descripción, ubicación, fecha (sin fechas futuras), aviso de privacidad y compresión automática de imágenes en el cliente (máx. 800 px).
+Solicitudes y acreditación | Envío de reclamos con prueba de pertenencia textual y fotográfica opcional; aprobación (pasa el objeto a «Recuperado» y rechaza otras solicitudes) o rechazo con motivo obligatorio.
+Notificaciones y Chat de entrega | Campana de notificaciones internas con contador de no leídas y módulo de chat privado (ChatEntrega) habilitado al aprobar una solicitud para coordinar la devolución.
+Panel de administración (/admin) | Tarjetas de métricas, gráficos estadísticos con Recharts, supervisión global de publicaciones y solicitudes, moderación (ocultar publicaciones, suspender usuarios) y gestión del sistema.
+Perfil de usuario (/perfil) | Visualización y actualización de datos de perfil (nombre, teléfono opcional para coordinación tras aprobación) y configuración de contraseña.
+Ruta | Pantalla | Nivel de acceso | Propósito principal
+/ | Inicio | Público | Búsqueda rápida, acciones principales y recientes.
+/objetos | Catálogo | Público | Exploración con filtros sincronizados en URL.
+/objetos/:id | Detalle del objeto | Público* | Ficha completa y solicitud (*requiere sesión).
+/objetos/nuevo | Registrar objeto | Autenticado | Publicación de objeto perdido o encontrado.
+/iniciar-sesion | Iniciar sesión | Solo anónimos | Acceso por correo/contraseña o Google.
+/registro | Registro | Solo anónimos | Creación de cuenta con validación Zod.
+/auth/callback | Callback OAuth | Público | Retorno de autenticación externa (Google).
+/mis-publicaciones | Mis publicaciones | Autenticado | Gestión de reportes propios y solicitudes recibidas.
+/mis-publicaciones/:id/editar | Editar publicación | Autor / Admin | Actualización de datos de un reporte.
+/mis-solicitudes | Mis solicitudes | Autenticado | Seguimiento, cancelación y chat de entrega.
+/perfil | Perfil de usuario | Autenticado | Edición de datos de cuenta y contraseña.
+/admin | Panel de administración | Solo Admin | Estadísticas, moderación y control integral.
+/privacidad y /terminos | Información legal | Público | Políticas de privacidad y condiciones de uso.
+* (fallback) | No encontrado (404) | Público | Recuperación amigable ante rutas inexistentes.
+IHC/
+├── src/
+│   ├── main.tsx, App.tsx           # Punto de entrada y providers globales
+│   ├── routes/                     # router.tsx y guards.tsx (RequireAuth, RequireAdmin)
+│   ├── pages/                      # 14 pantallas (Inicio, Catalogo, Detalle, Admin, etc.)
+│   ├── components/
+│   │   ├── ui/                     # Button, Input, Select, Textarea, Modal, Badge, Skeleton...
+│   │   ├── layout/                 # Header, Footer, Layout (skip-link y nav responsive)
+│   │   ├── objetos/                # ObjetoCard, ObjetoForm, CategoriaAcceso, ChatEntrega
+│   │   └── ayuda/                  # BotonFlotanteAyuda, ModalCentroAyuda
+│   ├── context/                    # AuthContext, ChatContext, ToastContext, AyudaContext
+│   ├── services/                   # types.ts (contratos), index.ts, local/ y supabase/
+│   ├── lib/                        # validaciones.ts (Zod), imagenes.ts, fechas.ts, textos.ts
+│   ├── types/models.ts             # Modelos de dominio en TypeScript estricto
+│   └── styles/index.css            # Tailwind CSS, foco visible y prefers-reduced-motion
+└── supabase/                       # Scripts SQL de esquema, chat, storage y políticas RLS
+Estado | Color semántico base | Icono (lucide-react) | Significado en el ciclo de vida
+Perdido | Rojo / Rosado | SearchX / AlertCircle | Objeto reportado como extraviado por su dueño.
+Encontrado | Azul | PackageCheck | Objeto hallado en el campus y disponible para reclamo.
+En proceso / Pendiente | Ámbar | Clock | Existe una solicitud de acreditación en revisión.
+Recuperado / Aprobada | Verde | CheckCircle2 | Pertenencia verificada y caso cerrado exitosamente.
+Rechazada | Rojo | XCircle | Solicitud denegada con motivo explícito al solicitante.
+Principio de IHC | Implementación concreta en Encuéntralo
+Usabilidad | Máximo 3 clics para buscar o reportar un objeto; lenguaje claro en español sin tecnicismos; etiquetas siempre visibles sobre cada campo.
+Consistencia | Biblioteca única de componentes en components/ui/; paleta uniforme de estados en tarjetas, detalle y tablas; ubicación coherente de acciones en formularios.
+Visibilidad del estado | Notificaciones toast (ToastContext), esqueletos de carga (Skeleton), insignias de estado con icono y enlace activo resaltado en la navegación.
+Prevención de errores | Validación en línea con Zod, bloqueo de fechas futuras, prevención de solicitudes duplicadas o propias, botones deshabilitados durante envío y modales de confirmación.
+Control y libertad | Botones de cancelar, edición y eliminación de publicaciones propias, cancelación de solicitudes pendientes, limpieza rápida de filtros y centro de ayuda.
+Accesibilidad (WCAG AA) | Contraste ≥ 4.5:1, navegación completa por teclado (:focus-visible), enlace «Saltar al contenido» (.skip-link), HTML semántico, aria-live, modales con cierre Esc y respeto a prefers-reduced-motion.
+Diseño responsive | Enfoque mobile-first verificado en 360 px, 768 px y ≥1280 px, objetivos táctiles ≥ 44×44 px y menú adaptable.
+Tabla PostgreSQL | Clave primaria / Foráneas | Campos principales y reglas RLS
+perfiles | PK: id (FK → auth.users.id) | nombre, correo, telefono, rol (ENUM), baneado_hasta, motivo_baneo, creado_en. RLS: el usuario solo edita su propio perfil y no puede escalar su rol.
+objetos | PK: id (UUID), FK: publicado_por → perfiles.id | tipo, estado, nombre, descripcion, categoria, ubicacion, fecha, imagen, oculto, motivo_oculto, creado_en, actualizado_en. RLS: lectura pública; edición/borrado solo autor o admin.
+solicitudes | PK: id (UUID), FK: objeto_id, solicitante_id | prueba_pertenencia, prueba_imagen, estado, motivo_rechazo, oculta, creado_en, resuelta_en. RLS: visible solo para solicitante, autor del objeto o admin.
+notificaciones | PK: id (UUID), FK: usuario_id → perfiles.id | mensaje, leida, enlace, creado_en. RLS: lectura y marcado como leída restringidos únicamente al usuario destinatario.
+mensajes_entrega | PK: id (UUID), FK: solicitud_id, emisor_id | mensaje, creado_en. Canal privado vinculado a solicitudes aprobadas para coordinar la devolución segura del objeto.
+Categoría | Tecnología / Herramienta | Versión / Uso específico en el proyecto
+Frontend | HTML5, CSS3, TypeScript | TypeScript ~6.0.3 en modo estricto; HTML semántico y variables CSS.
+Framework y UI | React 18, Tailwind CSS | React 18.3.1 para interfaz declarativa; Tailwind CSS 3.4.19 (PostCSS + Autoprefixer).
+Enrutamiento | React Router DOM | v6.30.6 para SPA, rutas anidadas, guards de acceso y filtros en URL.
+Formularios y validación | React Hook Form, Zod | React Hook Form 7.91 + @hookform/resolvers 5.9 + Zod 4.6.7 para validación en tiempo real.
+Visualización e iconos | Recharts, lucide-react | Recharts 3.10.1 para gráficos del panel admin; lucide-react 1.61 para iconografía accesible.
+Empaquetado y calidad | Vite, oxlint | Vite 8.3.4 para desarrollo rápido y build de producción; oxlint 1.88 para análisis estático.
+Backend / BaaS | Supabase | Supabase Auth (correo y Google OAuth), API REST, Storage (bucket de fotos) y RLS.
+Base de datos | PostgreSQL | Motor relacional en Supabase con tipos ENUM, triggers PL/pgSQL y claves foráneas.
+Hosting y despliegue | Vercel | Despliegue continuo de la SPA estática en https://encuentralo-eta.vercel.app/.
+Editor y control de versiones | Visual Studio Code, Git | Desarrollo del código fuente, depuración y versionamiento del repositorio.
+[ ESPACIO RESERVADO PARA CAPTURA DE PANTALLA — FIGURA 1 ]
+Insertar aquí la captura de escritorio de la página de inicio: buscador destacado, botones «Perdí algo» y «Encontré algo», categorías y publicaciones recientes.
+[ ESPACIO RESERVADO PARA CAPTURA DE PANTALLA — FIGURA 2 ]
+Insertar aquí la captura del encabezado (Header) mostrando enlaces activos, campana de notificaciones y menú desplegable de sesión.
+[ ESPACIO RESERVADO PARA CAPTURA DE PANTALLA — FIGURA 3 ]
+Insertar aquí la captura del catálogo con búsqueda por texto, filtros por categoría/estado/ubicación, chips activos y tarjetas con insignias.
+[ ESPACIO RESERVADO PARA CAPTURA DE PANTALLA — FIGURA 4 ]
+Insertar aquí la captura del formulario /objetos/nuevo mostrando validaciones Zod, vista previa de foto comprimida y aviso de privacidad.
+[ ESPACIO RESERVADO PARA CAPTURA DE PANTALLA — FIGURA 5 ]
+Insertar aquí capturas del modal de solicitud de recuperación, gestión en /mis-publicaciones o /mis-solicitudes y el chat privado ChatEntrega.
+[ ESPACIO RESERVADO PARA CAPTURA DE PANTALLA — FIGURA 6 ]
+Insertar aquí la captura del panel administrativo con métricas/gráficos Recharts y/o el esquema de tablas PostgreSQL con políticas RLS en Supabase.
+[ ESPACIO RESERVADO PARA CAPTURA DE PANTALLA — FIGURA 7 ]
+Insertar aquí la captura en vista móvil demostrando adaptación de tarjetas, botones táctiles ≥ 44 px y navegación móvil.
+Rol | Correo de demostración (seed local) | Contraseña demo
+Administrador | admin@encuentralo.test | Admin123!
+Usuario (Estudiante) | ana@encuentralo.test | Usuario123!
+Usuario (Estudiante) | luis@encuentralo.test | Usuario123!
+export type Rol = 'usuario' | 'admin';
+export type TipoReporte = 'perdido' | 'encontrado';
+export type EstadoObjeto = 'perdido' | 'encontrado' | 'en_proceso' | 'recuperado';
+export type EstadoSolicitud = 'pendiente' | 'aprobada' | 'rechazada';
+
+export interface Objeto {
+  id: string; tipo: TipoReporte; estado: EstadoObjeto;
+  nombre: string; descripcion: string; categoria: Categoria;
+  ubicacion: string; fecha: string; imagen?: string;
+  publicadoPor: string; creadoEn: string; actualizadoEn: string;
+}
+export const objetoSchema = z.object({
+  tipo: z.enum(['perdido', 'encontrado']),
+  nombre: z.string().trim().min(3).max(80),
+  categoria: z.enum(['electronicos','documentos','ropa','accesorios','utiles','llaves','mochilas','otros']),
+  descripcion: z.string().trim().min(10).max(500),
+  ubicacion: z.string().trim().min(2),
+  fecha: z.string().min(1).refine((v) => v <= hoyISO(), 'La fecha no puede ser futura.'),
+  imagen: z.string().optional(),
+});
