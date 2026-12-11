@@ -3,6 +3,7 @@ import { accesibilidadService, PREFERENCIAS_INICIALES, type PreferenciasAccesibi
 interface AccesibilidadContextType {
   preferencias: PreferenciasAccesibilidad;
   actualizar: (cambio: Partial<PreferenciasAccesibilidad>) => void;
+  alternarTema: () => void;
   restablecer: () => void;
   guardado: boolean;
   panelAbierto: boolean;
@@ -15,14 +16,19 @@ export function AccesibilidadProvider({ children }: { children: ReactNode }) {
   const [panelAbierto, setPanelAbierto] = useState(false);
   const [guardado, setGuardado] = useState(true);
   useEffect(() => {
+    const esOscuro = preferencias.tema === 'oscuro';
     document.documentElement.style.fontSize = `${preferencias.tamano}%`;
     document.documentElement.dataset.colores = preferencias.colores;
     document.documentElement.dataset.tamanoTexto = String(preferencias.tamano);
+    document.documentElement.dataset.tema = preferencias.tema;
+    document.documentElement.classList.toggle('dark', esOscuro);
+    document.documentElement.style.colorScheme = esOscuro ? 'dark' : 'light';
     setGuardado(accesibilidadService.guardar(preferencias));
   }, [preferencias]);
   const actualizar = (cambio: Partial<PreferenciasAccesibilidad>) => setPreferencias(actual => ({ ...actual, ...cambio }));
+  const alternarTema = () => setPreferencias(actual => ({ ...actual, tema: actual.tema === 'oscuro' ? 'claro' : 'oscuro' }));
   const restablecer = () => setPreferencias({ ...PREFERENCIAS_INICIALES });
-  return <AccesibilidadContext.Provider value={{ preferencias, actualizar, restablecer, guardado, panelAbierto, abrirPanel: () => setPanelAbierto(true), cerrarPanel: () => setPanelAbierto(false) }}>{children}</AccesibilidadContext.Provider>;
+  return <AccesibilidadContext.Provider value={{ preferencias, actualizar, alternarTema, restablecer, guardado, panelAbierto, abrirPanel: () => setPanelAbierto(true), cerrarPanel: () => setPanelAbierto(false) }}>{children}</AccesibilidadContext.Provider>;
 }
 export function useAccesibilidad() {
   const context = useContext(AccesibilidadContext);

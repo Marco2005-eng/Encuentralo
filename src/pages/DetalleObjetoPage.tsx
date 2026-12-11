@@ -250,7 +250,7 @@ export const DetalleObjetoPage: React.FC = () => {
                   />
                 </div>
                 <div
-                  className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-slate-50 via-slate-50/40 to-transparent z-10 pointer-events-none"
+                  className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-slate-50 via-slate-50/40 to-transparent dark:from-slate-900 dark:via-slate-900/40 z-10 pointer-events-none"
                   aria-hidden="true"
                 />
               </>

@@ -93,7 +93,7 @@ export const EditarPublicacionPage: React.FC = () => {
         </div>
       )}
 
-      <div className="card p-6 sm:p-8">
+      <div className="form-card p-6 sm:p-8">
         <ObjetoForm
           valIniciales={{
             tipo: objeto.tipo,

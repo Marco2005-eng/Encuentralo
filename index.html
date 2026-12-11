@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Encuéntralo - Objetos perdidos y encontrados</title>
     <meta name="description" content="Registra, busca y recupera objetos perdidos o encontrados en tu institución." />
+    <script>
+      try {
+        var raw = localStorage.getItem('encuentralo:accesibilidad:v1');
+        var prefs = raw ? JSON.parse(raw) : null;
+        if (prefs && prefs.tema === 'oscuro') {
+          document.documentElement.classList.add('dark');
+          document.documentElement.dataset.tema = 'oscuro';
+          document.documentElement.style.colorScheme = 'dark';
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

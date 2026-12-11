@@ -4,6 +4,7 @@ import { TAMANOS_TEXTO, type TamanoTexto, type ModoColor } from '@/services/acce
 import { Modal } from './Modal';
 import { Button } from './Button';
 import { Badge } from './Badge';
+import { Moon, Sun } from 'lucide-react';
 export function PanelAccesibilidad() {
   const { preferencias, actualizar, restablecer, guardado, panelAbierto, cerrarPanel } = useAccesibilidad();
   const { abrirAyuda } = useAyuda();
@@ -19,6 +20,18 @@ export function PanelAccesibilidad() {
           <legend className="font-bold">Tamaño de letra</legend>
           <div className="flex flex-wrap gap-2">{TAMANOS_TEXTO.map(tamano => <Button key={tamano} variant={preferencias.tamano === tamano ? 'primary' : 'outline'} aria-pressed={preferencias.tamano === tamano} onClick={() => actualizar({ tamano: tamano as TamanoTexto })}>{tamano}%</Button>)}</div>
           <p className="text-sm text-slate-700">También puedes ampliar con el zoom de tu navegador.</p>
+        </fieldset>
+        <fieldset className="space-y-3">
+          <legend className="font-bold">Tema visual</legend>
+          <div className="flex flex-wrap gap-2">
+            <Button variant={preferencias.tema === 'claro' ? 'primary' : 'outline'} aria-pressed={preferencias.tema === 'claro'} onClick={() => actualizar({ tema: 'claro' })}>
+              <Sun className="h-4 w-4" aria-hidden="true" />Claro
+            </Button>
+            <Button variant={preferencias.tema === 'oscuro' ? 'primary' : 'outline'} aria-pressed={preferencias.tema === 'oscuro'} onClick={() => actualizar({ tema: 'oscuro' })}>
+              <Moon className="h-4 w-4" aria-hidden="true" />Oscuro
+            </Button>
+          </div>
+          <p className="text-sm text-slate-700">Cambia entre fondo claro y fondo oscuro para reducir el cansancio visual.</p>
         </fieldset>
         <div className="space-y-2">
           <label htmlFor="accesibilidad-colores" className="block font-bold">Colores y contraste</label>

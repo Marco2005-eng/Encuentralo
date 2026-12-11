@@ -43,7 +43,7 @@ export const ObjetoCard: React.FC<{ objeto: Objeto }> = ({ objeto }) => {
 
             {/* Suave degradado inferior para fundir la imagen directamente con el cuerpo blanco de la tarjeta */}
             <div
-              className="absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-white via-white/50 to-transparent z-10 pointer-events-none"
+              className="absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-white via-white/50 to-transparent dark:from-slate-800 dark:via-slate-800/50 z-10 pointer-events-none"
               aria-hidden="true"
             />
           </>

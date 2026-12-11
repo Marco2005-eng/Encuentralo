@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { Compass, Bell, Menu, PlusCircle, FolderArchive, Inbox, ShieldCheck, LogOut, User, MessageCircle, HelpCircle, Accessibility, ChevronDown, X } from 'lucide-react';
+import { Compass, Bell, Menu, PlusCircle, FolderArchive, Inbox, ShieldCheck, LogOut, User, MessageCircle, HelpCircle, Accessibility, ChevronDown, X, Moon, Sun } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useChat } from '@/context/ChatContext';
 import { useAyuda } from '@/context/AyudaContext';
@@ -14,7 +14,7 @@ export const Header: React.FC = () => {
   const { usuario, cerrarSesion, estaSuspendido } = useAuth();
   const { abrirChat } = useChat();
   const { abrirAyuda } = useAyuda();
-  const { abrirPanel } = useAccesibilidad();
+  const { abrirPanel, preferencias, alternarTema } = useAccesibilidad();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const headerRef = useRef<HTMLElement>(null);
@@ -189,6 +189,19 @@ export const Header: React.FC = () => {
   };
   const mostrarAyuda = () => { cerrarPaneles(); abrirAyuda(); };
   const mostrarAccesibilidad = () => { cerrarPaneles(); abrirPanel(); };
+  const esOscuro = preferencias.tema === 'oscuro';
+  const botonTema = (
+    <button
+      type="button"
+      onClick={alternarTema}
+      aria-pressed={esOscuro}
+      aria-label={esOscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+      title={esOscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+      className="header-icon-button"
+    >
+      {esOscuro ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
+    </button>
+  );
   const publicar = estaSuspendido
     ? <Button disabled className="gap-2"><PlusCircle className="h-4 w-4" aria-hidden="true" />Publicar objeto</Button>
     : <Link to="/objetos/nuevo" className="header-control justify-center bg-brand-600 font-semibold text-white hover:bg-brand-700"><PlusCircle className="h-4 w-4" aria-hidden="true" />Publicar objeto</Link>;
@@ -230,6 +243,7 @@ export const Header: React.FC = () => {
             <button type="button" onClick={togglePanelChat} aria-expanded={panelChatAbierto} aria-controls="header-messages" aria-label={`Mensajes: ${chatsActivos.length} conversaciones activas`} title="Mensajes de entrega" className="header-icon-button"><MessageCircle className="h-5 w-5" aria-hidden="true" />{chatsActivos.length > 0 && <span className="header-dot" aria-hidden="true" />}</button>
             <button type="button" onClick={toggleCampana} aria-expanded={campanaAbierta} aria-controls="header-notifications" aria-label={`Avisos: ${noLeidas} sin leer`} title="Avisos y notificaciones" className="header-icon-button"><Bell className="h-5 w-5" aria-hidden="true" />{noLeidas > 0 && <span className="header-dot" aria-hidden="true" />}</button>
           </div>}
+          {botonTema}
           {usuario ? <details className="header-disclosure">
             <summary className="header-control cursor-pointer text-slate-600"><HelpCircle className="h-4 w-4" aria-hidden="true" />Ayuda<ChevronDown className="h-3.5 w-3.5" aria-hidden="true" /></summary>
             <div className="header-dropdown header-dropdown-right">
@@ -243,6 +257,7 @@ export const Header: React.FC = () => {
         </div>
         <div className="header-mobile-actions">
           {usuario ? (estaSuspendido ? <button type="button" disabled className="header-mobile-publish opacity-60" aria-label="Publicar objeto, cuenta suspendida"><PlusCircle className="h-4 w-4" aria-hidden="true" /><span>Publicar</span></button> : <Link to="/objetos/nuevo" className="header-mobile-publish" aria-label="Publicar objeto"><PlusCircle className="h-4 w-4" aria-hidden="true" /><span>Publicar</span></Link>) : <Link to="/iniciar-sesion" className="guest-mobile-signin">Ingresar</Link>}
+          {botonTema}
           <button type="button" onClick={() => setMenuAbierto(true)} aria-label="Abrir menú" aria-haspopup="dialog" className="header-icon-button"><Menu className="h-5 w-5" aria-hidden="true" /></button>
         </div>
       </div>

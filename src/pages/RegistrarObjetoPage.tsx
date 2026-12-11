@@ -90,7 +90,7 @@ export const RegistrarObjetoPage: React.FC = () => {
       </div>
 
       {/* Banner Informativo de Privacidad y Buenas Prácticas */}
-      <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50/60 border border-blue-100 flex items-start gap-3 text-xs text-slate-700">
+      <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50/60 dark:from-slate-800/90 dark:to-indigo-950/70 border border-blue-100 dark:border-indigo-800/70 flex items-start gap-3 text-xs text-slate-700">
         <Lock className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
         <div className="space-y-1">
           <p className="font-bold text-slate-900">
@@ -102,7 +102,7 @@ export const RegistrarObjetoPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="card p-6 sm:p-8">
+      <div className="form-card p-6 sm:p-8">
         <ObjetoForm
           valIniciales={{ tipo: tipoQuery || 'perdido' }}
           alEnviar={handleCrear}

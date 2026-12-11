@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 // Tokens de diseño en un solo lugar. Pares texto/fondo verificados ≥ 4.5:1 (WCAG AA).
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {

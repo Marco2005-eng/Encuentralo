@@ -97,7 +97,7 @@ export const PerfilPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="card p-6 sm:p-8 space-y-8">
+      <div className="form-card p-6 sm:p-8 space-y-8">
         {/* Encabezado del Perfil */}
         <div className="flex items-center gap-4 pb-6 border-b border-slate-100">
           <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-700 to-brand-500 text-white flex items-center justify-center font-bold text-2xl shadow-sm">

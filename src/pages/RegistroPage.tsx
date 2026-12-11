@@ -70,7 +70,7 @@ export const RegistroPage: React.FC = () => {
 
   return (
     <div className="container-app py-12 flex-1 flex flex-col items-center justify-center">
-      <div className="w-full max-w-md card p-8 shadow-xl">
+      <div className="w-full max-w-md form-card p-8 shadow-xl">
         <div className="text-center mb-6">
           <div className="w-12 h-12 bg-brand-50 text-brand-600 rounded-2xl mx-auto flex items-center justify-center mb-3">
             <UserPlus className="w-6 h-6" />
